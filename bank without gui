@@ -1,0 +1,152 @@
+
+
+class BankAccount:
+    def __init__(self, account_holder, initial_balance=0):
+        self.account_holder = account_holder
+        self.__balance = initial_balance  # private variable
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            print(f"₹{amount} deposited successfully.")
+        else:
+            print("Enter a valid amount to deposit.")
+
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+            print(f"₹{amount} withdrawn successfully.")
+        else:
+            print("Insufficient balance or invalid amount.")
+
+    def check_balance(self):
+        print(f"Current balance: ₹{self.__balance}")
+
+    def get_account_holder(self):
+        return self.account_holder
+   
+def main():
+    print("🏦 Welcome to Python Bank")
+    name = input("Enter your name to open an account: ")
+    account = BankAccount(name)
+
+    while True:
+        print("\nSelect an option:")
+        print("1. Check Balance")
+        print("2. Deposit")
+        print("3. Withdraw")
+        print("4. Exit")
+
+        choice = input("Enter your choice (1-4): ")
+
+        if choice == '1':
+            account.check_balance()
+        elif choice == '2':
+            amount = float(input("Enter amount to deposit: "))
+            account.deposit(amount)
+        elif choice == '3':
+            amount = float(input("Enter amount to withdraw: "))
+            account.withdraw(amount)
+        elif choice == '4':
+            print("Thank you for banking with us!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+if __name__ == "__main__":
+    main()
+
+'''
+class BankAccount:
+    def __init__(self, account_holder, initial_balance=0):
+        self.account_holder = account_holder
+        self.__balance = initial_balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            return f"₹{amount} deposited successfully."
+        else:
+            return "Enter a valid amount."
+
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+            return f"₹{amount} withdrawn successfully."
+        else:
+            return "Insufficient balance or invalid amount."
+
+    def check_balance(self):
+        return f"Current balance: ₹{self.__balance}"
+
+import tkinter as tk
+from tkinter import messagebox
+
+# Create main window
+root = tk.Tk()
+root.title("Banking App")
+root.geometry("300x350")
+root.resizable(False, False)
+
+# Global account variable
+account = None
+
+# Functions
+def create_account():
+    global account
+    name = name_entry.get()
+    if name:
+        account = BankAccount(name)
+        messagebox.showinfo("Account Created", f"Welcome, {name}!")
+    else:
+        messagebox.showwarning("Input Error", "Enter a valid name.")
+
+def deposit():
+    if account:
+        amount = amount_entry.get()
+        if amount:
+            result = account.deposit(float(amount))
+            result_label.config(text=result)
+        else:
+            result_label.config(text="Enter an amount.")
+    else:
+        result_label.config(text="Create an account first.")
+
+def withdraw():
+    if account:
+        amount = amount_entry.get()
+        if amount:
+            result = account.withdraw(float(amount))
+            result_label.config(text=result)
+        else:
+            result_label.config(text="Enter an amount.")
+    else:
+        result_label.config(text="Create an account first.")
+
+def check_balance():
+    if account:
+        result = account.check_balance()
+        result_label.config(text=result)
+    else:
+        result_label.config(text="Create an account first.")
+
+# Widgets
+tk.Label(root, text="Enter Name:").pack(pady=5)
+name_entry = tk.Entry(root)
+name_entry.pack(pady=5)
+
+tk.Button(root, text="Create Account", command=create_account).pack(pady=5)
+
+tk.Label(root, text="Amount:").pack(pady=5)
+amount_entry = tk.Entry(root)
+amount_entry.pack(pady=5)
+
+tk.Button(root, text="Deposit", command=deposit).pack(pady=5)
+tk.Button(root, text="Withdraw", command=withdraw).pack(pady=5)
+tk.Button(root, text="Check Balance", command=check_balance).pack(pady=5)
+
+result_label = tk.Label(root, text="", fg="green")
+result_label.pack(pady=10)
+
+# Run app
+root.mainloop()'''
